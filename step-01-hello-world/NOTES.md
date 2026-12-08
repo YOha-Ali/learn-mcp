@@ -66,3 +66,9 @@ Screenshots of both clients calling the tools: `claude.png` and `chatgpt.png`.
 ## Known gaps
 
 - The server has no auth, and the handler's default CORS allows any origin. That is fine for two harmless tools, but not for anything that touches private data.
+
+## Reflection
+
+I learned how to build a stateless remote MCP server on Cloudflare Workers (`learn-mcp-step-01`) with `greet` and `get_time` tools and connect it to Claude and ChatGPT.
+The hardest part was getting past dependency and `compatibility_date` issues (since Karachi local time was a day ahead of UTC), which I fixed by using the UTC `compatibility_date` and testing the server with the MCP Inspector before connecting the clients.
+Next, I want to learn how to add authentication and user sign-in to protect MCP servers.
