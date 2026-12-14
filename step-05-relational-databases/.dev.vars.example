@@ -1,0 +1,4 @@
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+BETTER_AUTH_URL=http://localhost:8787
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+TEST_DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
