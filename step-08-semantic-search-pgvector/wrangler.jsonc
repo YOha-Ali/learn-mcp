@@ -1,0 +1,22 @@
+{
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "3f8707f1-a236-45a6-94ae-68a5404451dc",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "c754ab9f20dd4d829534ef27b12f8861" }],
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "dae80127d9894484bf4003ee31f4c83d" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "769ff4049656490f97551f74971311a1" }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.yoha.workers.dev"
+  }
+}
