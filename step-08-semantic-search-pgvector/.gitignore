@@ -1,4 +1,8 @@
-node_modules
-.wrangler
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
 .dev.vars
-worker-configuration.d.ts
+.dev.vars.*
+!.dev.vars.example
+hyperdrive-*.json

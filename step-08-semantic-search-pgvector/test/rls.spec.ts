@@ -12,6 +12,8 @@ import { Client as PgClient } from "pg";
 const A = "org_a";
 const B = "org_b";
 const TABLES = ["categories", "customers", "products", "orders", "order_items"] as const;
+// Step 8 adds two more tables under the same rule.
+const POLICY_TABLES = ["policy_documents", "policy_passages"] as const;
 
 type Ids = { category: number; customer: number; product: number; order: number };
 let idsB: Ids;
@@ -150,13 +152,13 @@ describe("the connector role", () => {
 });
 
 describe("the policies", () => {
-  it("are enabled and forced on all five company tables", async () => {
+  it("are enabled and forced on all seven company tables", async () => {
     const rows = await asOwner<{ relname: string; relrowsecurity: boolean; relforcerowsecurity: boolean }>(
       `select relname, relrowsecurity, relforcerowsecurity from pg_class
        where relname = any($1) and relnamespace = 'public'::regnamespace order by relname`,
-      [[...TABLES]],
+      [[...TABLES, ...POLICY_TABLES]],
     );
-    expect(rows).toHaveLength(5);
+    expect(rows).toHaveLength(7);
     expect(rows.every((r) => r.relrowsecurity && r.relforcerowsecurity)).toBe(true);
   });
 
@@ -164,7 +166,7 @@ describe("the policies", () => {
     const rows = await asOwner<{ tablename: string; qual: string | null; with_check: string | null }>(
       "select tablename, qual, with_check from pg_policies where schemaname = 'public' order by tablename",
     );
-    expect(rows.map((r) => r.tablename).sort()).toEqual([...TABLES].sort());
+    expect(rows.map((r) => r.tablename).sort()).toEqual([...TABLES, ...POLICY_TABLES].sort());
     expect(rows.every((r) => r.qual && r.with_check)).toBe(true);
   });
 });

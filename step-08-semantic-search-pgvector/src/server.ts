@@ -3,6 +3,7 @@ import type { McpServerFactory } from "@modelcontextprotocol/server";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
 import { registerCompanyTools } from "./company";
+import { registerPolicyTools } from "./policy-tools";
 import { forTenant } from "./db";
 import { ok, reply, unavailable } from "./replies";
 import {
@@ -73,7 +74,7 @@ export const createServer: McpServerFactory = (ctx) => {
   const caller = callerFrom(ctx.authInfo);
 
   const server = new McpServer({
-    name: "learn-mcp-step-07",
+    name: "learn-mcp-step-08",
     version: "1.0.0",
   });
 
@@ -453,6 +454,7 @@ export const createServer: McpServerFactory = (ctx) => {
   );
 
   registerCompanyTools(server, caller);
+  registerPolicyTools(server, caller);
 
   return server;
 };

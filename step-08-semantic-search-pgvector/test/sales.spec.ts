@@ -15,12 +15,20 @@ beforeAll(async () => {
 }, 180_000);
 
 describe("the migrations", () => {
-  it("create the five company tables, each with an org_id", async () => {
+  it("create the company tables (the five sales tables and step 8's two for policies), each with an org_id", async () => {
     const rows = await asOwner<{ table_name: string }>(
       `select table_name from information_schema.columns
        where table_schema = 'public' and column_name = 'org_id' order by table_name`,
     );
-    expect(rows.map((r) => r.table_name)).toEqual(["categories", "customers", "order_items", "orders", "products"]);
+    expect(rows.map((r) => r.table_name)).toEqual([
+      "categories",
+      "customers",
+      "order_items",
+      "orders",
+      "policy_documents",
+      "policy_passages",
+      "products",
+    ]);
   });
 
   it("move every spreadsheet line into the 3NF tables", async () => {

@@ -3,7 +3,15 @@
 // rows even if a query forgot the filter, so a forgotten filter does not leak
 // today, and that is exactly why nothing else would notice. This check does.
 
-const COMPANY_TABLES = ["categories", "customers", "products", "orders", "order_items"];
+const COMPANY_TABLES = [
+  "categories",
+  "customers",
+  "products",
+  "orders",
+  "order_items",
+  "policy_documents",
+  "policy_passages",
+];
 
 const touchesCompanyTable = (sql: string) =>
   COMPANY_TABLES.some((t) => new RegExp(`\\b(from|join|into|update)\\s+${t}\\b`, "i").test(sql));

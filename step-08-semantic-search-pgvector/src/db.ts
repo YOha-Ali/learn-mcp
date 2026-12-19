@@ -18,7 +18,7 @@ function connectionString(binding: string): string {
   // Hyperdrive's connection string is only a local address. The real database
   // password never reaches the Worker.
   const hyperdrive = (env as unknown as Record<string, { connectionString?: string } | undefined>)[binding];
-  if (!hyperdrive?.connectionString) throw new Error(`The ${binding} binding is missing from wrangler.jsonc`);
+  if (!hyperdrive?.connectionString) throw new Error(`The ${binding} binding is missing from cloudflare.config.ts`);
   return hyperdrive.connectionString;
 }
 

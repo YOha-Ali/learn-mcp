@@ -3,7 +3,7 @@
 //   node scripts/seed-company.mjs --org <your company id> [--var OWNER_DATABASE_URL]
 //
 // Find your company id with:
-//   npx wrangler d1 execute learn-mcp-step-06-auth --remote --command "SELECT id, name FROM organization"
+//   npx cf d1 query <database id> --command "SELECT id, name FROM organization"
 import pg from "pg";
 import { connectionFor } from "./migrate.mjs";
 
