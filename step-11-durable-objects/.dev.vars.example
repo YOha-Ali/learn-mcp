@@ -1,0 +1,11 @@
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+BETTER_AUTH_URL=http://localhost:8787
+OWNER_DATABASE_URL=postgresql://owner:password@host/dbname?sslmode=require
+TEST_DATABASE_URL=postgresql://owner:password@host/dbname?sslmode=require
+CONNECTOR_PASSWORD=replace-with-a-long-random-string
+# Step 8: used only by npm run embed and npm run eval:retrieval, on your machine.
+# The account id is not secret. The token needs the "Workers AI" permission only.
+# It is NOT named CLOUDFLARE_API_TOKEN on purpose: cf would use that name for deploys.
+ENTERPRISE_DATABASE_URL=postgresql://owner:password@host/dbname?sslmode=require
+WORKERS_AI_ACCOUNT_ID=your-cloudflare-account-id
+WORKERS_AI_API_TOKEN=PASTE_YOUR_WORKERS_AI_TOKEN
