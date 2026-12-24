@@ -1,0 +1,74 @@
+/* Colours come from the host's theme variables when it sends them. The
+   fallbacks (--fb-*) are used only when it does not, and follow light or dark. */
+:root {
+  --fb-bg: #ffffff;
+  --fb-bg-alt: #f3f4f6;
+  --fb-text: #1a1a1a;
+  --fb-text-soft: #555b66;
+  --fb-border: #d3d7de;
+  --fb-accent: #1d4ed8;
+  --fb-danger: #b42318;
+  --fb-ok: #067647;
+
+  --w-bg: var(--color-background-primary, var(--fb-bg));
+  --w-bg-alt: var(--color-background-secondary, var(--fb-bg-alt));
+  --w-text: var(--color-text-primary, var(--fb-text));
+  --w-text-soft: var(--color-text-secondary, var(--fb-text-soft));
+  --w-border: var(--color-border-primary, var(--fb-border));
+  --w-accent: var(--color-text-info, var(--fb-accent));
+  --w-danger: var(--color-text-danger, var(--fb-danger));
+  --w-ok: var(--color-text-success, var(--fb-ok));
+  --w-radius: var(--border-radius-md, 8px);
+  color-scheme: light dark;
+}
+:root[data-theme="dark"] {
+  --fb-bg: #1e1f23;
+  --fb-bg-alt: #2a2c31;
+  --fb-text: #f1f2f4;
+  --fb-text-soft: #aab0bb;
+  --fb-border: #454851;
+  --fb-accent: #7aa7ff;
+  --fb-danger: #ff8f84;
+  --fb-ok: #5fd29a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body {
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: var(--font-text-md-size, 14px);
+  line-height: var(--font-text-md-line-height, 1.45);
+  color: var(--w-text);
+}
+main { padding: 12px; }
+h1 { font-size: var(--font-heading-sm-size, 16px); margin: 0 0 4px; font-weight: var(--font-weight-semibold, 600); }
+.sub { margin: 0 0 10px; color: var(--w-text-soft); font-size: var(--font-text-sm-size, 13px); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.scroll { overflow-x: auto; border: 1px solid var(--w-border); border-radius: var(--w-radius); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--w-border); }
+tbody th { white-space: nowrap; }
+th { background: var(--w-bg-alt); font-weight: var(--font-weight-semibold, 600); font-size: var(--font-text-sm-size, 13px); }
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+button, select, input {
+  font: inherit; color: var(--w-text); background: var(--w-bg);
+  border: 1px solid var(--w-border); border-radius: var(--w-radius); padding: 6px 10px;
+}
+button { cursor: pointer; background: var(--w-bg-alt); }
+button.primary { background: var(--w-accent); border-color: var(--w-accent); color: var(--fb-bg); font-weight: var(--font-weight-semibold, 600); }
+:root[data-theme="dark"] button.primary { color: #10131a; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button[aria-pressed="true"] { border-color: var(--w-accent); box-shadow: inset 0 0 0 1px var(--w-accent); font-weight: var(--font-weight-semibold, 600); }
+:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+.msg { margin: 10px 0 0; padding: 8px 10px; border-radius: var(--w-radius); border: 1px solid var(--w-border); background: var(--w-bg-alt); }
+.msg.error { border-color: var(--w-danger); color: var(--w-danger); }
+.msg.success { border-color: var(--w-ok); color: var(--w-ok); }
+.muted { color: var(--w-text-soft); }
