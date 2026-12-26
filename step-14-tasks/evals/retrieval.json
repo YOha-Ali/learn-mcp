@@ -1,0 +1,25 @@
+{
+  "questions": [
+    { "id": "std-1", "set": "standard", "question": "Can I give a 15% discount to a new customer?", "expect": { "document": "discounts.md", "line": 6 } },
+    { "id": "std-2", "set": "standard", "question": "What is the returns rule for opened items?", "expect": { "document": "returns.md", "line": 4 } },
+    { "id": "std-3", "set": "standard", "question": "Who gives approval for a 15% discount?", "expect": { "document": "discounts.md", "line": 4 } },
+    { "id": "std-4", "set": "standard", "question": "What late fee do overdue balances get?", "expect": { "document": "credit-terms.md", "line": 7 } },
+    { "id": "std-5", "set": "standard", "question": "How soon must damaged goods be reported?", "expect": { "document": "returns.md", "line": 5 } },
+    { "id": "std-6", "set": "standard", "question": "Which courier do you use for shipping to Lahore?", "expect": "abstain" },
+
+    { "id": "str-1", "set": "strict", "question": "Can a new customer get a discount on the first order?", "expect": { "document": "discounts.md", "line": 6 } },
+    { "id": "str-2", "set": "strict", "question": "Can snacks be returned?", "expect": { "document": "returns.md", "line": 6 } },
+    { "id": "str-3", "set": "strict", "question": "What is the starting credit limit?", "expect": { "document": "credit-terms.md", "line": 5 } },
+    { "id": "str-4", "set": "strict", "question": "How many days until an unpaid invoice blocks new orders?", "expect": { "document": "credit-terms.md", "line": 6 } },
+    { "id": "str-5", "set": "strict", "question": "Do customers pay for return shipping?", "expect": { "document": "returns.md", "line": 7 } },
+    { "id": "str-6", "set": "strict", "question": "Do you sell gift cards?", "expect": "abstain" }
+  ],
+  "product_questions": [
+    { "id": "prod-1", "kind": "meaning", "question": "something to protect fragile items in a parcel", "expect": "Bubble Wrap Roll" },
+    { "id": "prod-2", "kind": "meaning", "question": "keeping documents waterproof", "expect": "Laminating Pouches" },
+    { "id": "prod-3", "kind": "meaning", "question": "a hot drink for the office pantry", "expect": "Chai Tea Box" },
+    { "id": "prod-4", "kind": "code", "question": "A5", "expect": "Notebook A5" },
+    { "id": "prod-5", "kind": "code", "question": "5L", "expect": "Floor Cleaner 5L" },
+    { "id": "prod-6", "kind": "code", "question": "1kg", "expect": "Salted Peanuts 1kg" }
+  ]
+}
